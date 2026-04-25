@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  /* Light Theme Colors (Default) */
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-400: #60a5fa;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #2563eb;
+  --color-primary-900: #1e3a8a;
+  
+  --color-spam: #ef4444;      /* red-500 */
+  --color-safe: #10b981;      /* emerald-500 */
+  
+  /* Backgrounds & surfaces (Light) */
+  --color-base-900: #f8fafc;  /* slate-50 */
+  --color-base-800: #ffffff;  /* white */
+  --color-base-700: #e2e8f0;  /* slate-200 */
+  --color-text-main: #0f172a; /* slate-900 */
+  --color-text-muted: #64748b;/* slate-500 */
+}
+
+/* Dark Theme Overrides */
+.dark {
+  --color-base-900: #09090b;  /* zinc-950 */
+  --color-base-800: #18181b;  /* zinc-900 */
+  --color-base-700: #27272a;  /* zinc-800 */
+  --color-text-main: #fafafa; /* zinc-50 */
+  --color-text-muted: #a1a1aa;/* zinc-400 */
+}
+
+@layer base {
+  body {
+    background-color: var(--color-base-900);
+    color: var(--color-text-main);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-primary-500) 30%, transparent);
+  }
+}
